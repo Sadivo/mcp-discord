@@ -1,89 +1,87 @@
 # mcp-discord
 
-> ⚠️ **Experimental** — This project has been tested as an add-on for [agent-broker](https://github.com/thepagent/agent-broker) only. Use at your own risk.
+> ⚠️ **實驗性專案** — 僅在 [agent-broker](https://github.com/thepagent/agent-broker) 環境下測試過，請自行評估風險。
 
-A Discord MCP (Model Context Protocol) server that gives AI agents direct access to Discord — read messages, send messages, reply, manage reactions, threads, and more.
+為 AI agent 提供直接操作 Discord 的能力，包含讀取訊息、發送訊息、回覆、管理反應、討論串等功能。
 
-Built as a plugin for [agent-broker](https://github.com/thepagent/agent-broker).
+作為 [agent-broker](https://github.com/thepagent/agent-broker) 的外掛使用。
 
-## References
+## 參考來源
 
-- Discord API library: [bwmarrin/discordgo](https://github.com/bwmarrin/discordgo)
-- MCP framework: [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go)
+- Discord API：[bwmarrin/discordgo](https://github.com/bwmarrin/discordgo)
+- MCP 框架：[mark3labs/mcp-go](https://github.com/mark3labs/mcp-go)
 
-## Available Tools
+## 可用工具
 
-| Tool | Description |
-|------|-------------|
-| `discord_list_channels` | List text channels in a guild |
-| `discord_read_messages` | Read recent messages (includes message ID) |
-| `discord_get_message` | Get a single message by ID (includes embeds) |
-| `discord_send_message` | Send a message to a channel |
-| `discord_reply_message` | Reply to a specific message |
-| `discord_edit_message` | Edit a message |
-| `discord_delete_message` | Delete a message |
-| `discord_add_reaction` | Add a reaction emoji |
-| `discord_remove_reaction` | Remove a reaction |
-| `discord_get_reactions` | Get users who reacted with an emoji |
-| `discord_pin_message` | Pin or unpin a message |
-| `discord_create_thread` | Create a thread from a message |
-| `discord_list_threads` | List active threads in a guild |
-| `discord_send_embed` | Send a rich embed message |
-| `discord_send_file` | Upload a file to a channel |
-| `discord_list_attachments` | List file attachments from recent messages |
-| `discord_download_attachment` | Download a Discord attachment |
-| `discord_search_messages` | Search recent messages by keyword |
-| `discord_channel_info` | Get detailed info about a channel |
-| `discord_edit_channel_topic` | Edit a channel's topic |
-| `discord_list_members` | List members of a guild |
-| `discord_list_roles` | List roles in a guild |
-| `discord_get_user` | Get info about a specific user |
+| 工具 | 說明 |
+|------|------|
+| `discord_list_channels` | 列出伺服器的文字頻道 |
+| `discord_read_messages` | 讀取頻道最新訊息（含訊息 ID） |
+| `discord_get_message` | 取得單則訊息（含 embed 內容） |
+| `discord_send_message` | 發送訊息到頻道 |
+| `discord_reply_message` | 回覆指定訊息 |
+| `discord_edit_message` | 編輯訊息 |
+| `discord_delete_message` | 刪除訊息 |
+| `discord_add_reaction` | 新增表情反應 |
+| `discord_remove_reaction` | 移除表情反應 |
+| `discord_get_reactions` | 取得對訊息反應的使用者 |
+| `discord_pin_message` | 釘選或取消釘選訊息 |
+| `discord_create_thread` | 從訊息建立討論串 |
+| `discord_list_threads` | 列出伺服器的活躍討論串 |
+| `discord_send_embed` | 發送 embed 訊息 |
+| `discord_send_file` | 上傳檔案到頻道 |
+| `discord_list_attachments` | 列出頻道最近訊息的附件 |
+| `discord_download_attachment` | 下載 Discord 附件 |
+| `discord_search_messages` | 以關鍵字搜尋訊息 |
+| `discord_channel_info` | 取得頻道詳細資訊 |
+| `discord_edit_channel_topic` | 編輯頻道主題 |
+| `discord_list_members` | 列出伺服器成員 |
+| `discord_list_roles` | 列出伺服器身分組 |
+| `discord_get_user` | 取得使用者資訊 |
 
-## Shared Resources with agent-broker
+## 與 agent-broker 共用的資源
 
-The following resources are already created by agent-broker and can be reused:
+agent-broker 已建立的資源可直接複用：
 
-| Resource | Name | Used for |
-|----------|------|----------|
-| Secret | `agent-broker` | `discord-bot-token` key — use this as `DISCORD_TOKEN` in `.env` |
-| PVC | `agent-broker` | Place binary at `/home/agent/.kiro/mcp/mcp-discord-server` |
+| 資源 | 名稱 | 用途 |
+|------|------|------|
+| Secret | `agent-broker` | `discord-bot-token` 欄位，作為 `.env` 的 `DISCORD_TOKEN` |
+| PVC | `agent-broker` | 將 binary 放置於 `/home/agent/.kiro/mcp/mcp-discord-server` |
 
-## Installation (for agent-broker)
+## 安裝方式（搭配 agent-broker）
 
-### Prerequisites
+### 前置需求
 
-- [agent-broker](https://github.com/thepagent/agent-broker) deployed
+- 已部署 [agent-broker](https://github.com/thepagent/agent-broker)
 - Go 1.21+
-- A Discord bot token
+- Discord bot token
 
-### Step 1: Build the binary
+### 步驟一：編譯 binary
 
 ```bash
-git clone https://github.com/sadiv/mcp-discord.git
+git clone https://github.com/Sadivo/mcp-discord.git
 cd mcp-discord
 go build -o mcp-discord-server .
 ```
 
-### Step 2: Create `.env`
+### 步驟二：建立 `.env`
 
 ```bash
 cat > .env << EOF
-DISCORD_BOT_TOKEN=your_bot_token_here
+DISCORD_TOKEN=your_bot_token_here
 EOF
 ```
 
-### Step 3: Place binary in the agent's data volume
-
-Copy the binary and `.env` to the PVC-backed directory so it persists across pod restarts:
+### 步驟三：將 binary 複製到 PVC
 
 ```bash
 kubectl cp mcp-discord-server <pod>:/home/agent/.kiro/mcp/mcp-discord-server
 kubectl cp .env <pod>:/home/agent/.kiro/mcp/.env
 ```
 
-### Step 4: Register the MCP server
+### 步驟四：註冊 MCP server
 
-Edit `/home/agent/.kiro/settings/mcp.json` inside the pod:
+編輯 pod 內的 `/home/agent/.kiro/settings/mcp.json`：
 
 ```json
 {
@@ -99,33 +97,33 @@ Edit `/home/agent/.kiro/settings/mcp.json` inside the pod:
 }
 ```
 
-### Step 5: Restart the agent
+### 步驟五：重啟 agent
 
 ```bash
 kubectl rollout restart deployment/agent-broker
 ```
 
-## Usage
+## 使用方式
 
-Every message forwarded to the agent includes a context header:
+每則轉發給 agent 的訊息都會包含 context header：
 
 ```
 [Discord context] channel_id=<ID> guild_id=<ID>
 ```
 
-The agent uses these IDs directly with the tools.
+Agent 可直接使用這些 ID 呼叫工具。
 
-## Related Projects
+## 相關專案
 
-- [agent-broker](https://github.com/thepagent/agent-broker) — The main Discord bot this MCP server extends
-- [cron-sidecar](https://github.com/Sadivo/cron-sidecar) — Cron scheduling sidecar that uses this MCP server
+- [agent-broker](https://github.com/thepagent/agent-broker) — 本 MCP server 所擴充的主要 Discord bot
+- [cron-sidecar](https://github.com/Sadivo/cron-sidecar) — 使用本 MCP server 的排程 sidecar
 
 ---
 
-## AI Assistant Deployment Guide
+## AI 助理部署提示詞
 
-> Paste the following to an AI assistant to deploy this project.
+> 將以下內容貼給 AI 助理即可協助部署。
 
 ```
-Please deploy https://github.com/Sadivo/mcp-discord as an MCP server for the existing agent-broker Kubernetes deployment. The Discord bot token is in the "agent-broker" secret under key "discord-bot-token". Place the binary on the shared PVC at /home/agent/.kiro/mcp/. Refer to the README for details.
+請將 https://github.com/Sadivo/mcp-discord 部署為現有 agent-broker Kubernetes 部署的 MCP server。Discord bot token 存放在 "agent-broker" secret 的 "discord-bot-token" 欄位，binary 需放置於共用 PVC 的 /home/agent/.kiro/mcp/ 目錄下。詳細步驟請參考 README。
 ```
