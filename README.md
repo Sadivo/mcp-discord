@@ -125,5 +125,5 @@ Agent 可直接使用這些 ID 呼叫工具。
 > 將以下內容貼給 AI 助理即可協助部署。
 
 ```
-請將 https://github.com/Sadivo/mcp-discord 部署為現有 agent-broker Kubernetes 部署的 MCP server。Discord bot token 存放在 "agent-broker" secret 的 "discord-bot-token" 欄位，binary 需放置於共用 PVC 的 /home/agent/.kiro/mcp/ 目錄下。詳細步驟請參考 README。
+Please deploy https://github.com/Sadivo/mcp-discord as an MCP server for the existing agent-broker Kubernetes deployment. The Discord bot token is in the "agent-broker" secret under key "discord-bot-token". Place the binary on the shared PVC at /home/agent/.kiro/mcp/. Refer to the README for details.
 ```
